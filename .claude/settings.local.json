@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm -v)",
+      "Bash(npx --yes create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --no-turbopack --use-npm)",
+      "Read(//c/My Projects/**)",
+      "Bash(rm -rf ifp-ztf-scaffold)",
+      "Bash(npx --yes create-next-app@latest ifp-ztf-scaffold --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --no-turbopack --use-npm --disable-git)",
+      "Bash(mkdir -p \"/c/My Projects/IFP-ZTF-staging\")",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(curl -s -o /tmp/home.html -w \"HOME status: %{http_code}\\\\n\" http://localhost:3000/fr/)",
+      "Bash(curl -s -o /tmp/programs.html -w \"PROGRAMS status: %{http_code}\\\\n\" -L http://localhost:3000/en/programs/)",
+      "Bash(curl -s -o /tmp/register.html -w \"REGISTER status: %{http_code}\\\\n\" -L \"http://localhost:3000/fr/register/?program=cyber-security\")",
+      "Read(//tmp/**)",
+      "Bash(tail -60 /tmp/dev.log)",
+      "Bash(curl -s -o /tmp/admission.html -w \"ADMISSION status: %{http_code}\\\\n\" http://localhost:3001/fr/admission/)",
+      "Bash(curl -s -o /tmp/gallery.html -w \"GALLERY status: %{http_code}\\\\n\" http://localhost:3001/en/gallery/)",
+      "Bash(curl -s -o /tmp/institute.html -w \"INSTITUTE status: %{http_code}\\\\n\" http://localhost:3001/fr/institutes/human-sciences/)",
+      "Bash(curl -s -o /tmp/blog.html -w \"BLOGPOST status: %{http_code}\\\\n\" http://localhost:3001/en/blog/admissions-ouvertes-2025-2026/)"
+    ],
+    "additionalDirectories": [
+      "C:\\My Projects"
+    ]
+  }
+}

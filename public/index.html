@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>IFP-ZTF</title>
+<link rel="canonical" href="/fr/" />
+<script>
+  (function () {
+    var target = "/fr/";
+    try {
+      var saved = localStorage.getItem("ifp-ztf-locale");
+      if (saved === "en" || saved === "fr") {
+        target = "/" + saved + "/";
+      } else if ((navigator.language || "").toLowerCase().indexOf("en") === 0) {
+        // Auto-detect is best-effort only; French remains the default above.
+        target = "/en/";
+      }
+    } catch (e) {
+      // localStorage unavailable (private mode, etc.) — fall back to French.
+    }
+    window.location.replace(target);
+  })();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=/fr/" /></noscript>
+<style>
+  body { font-family: "Segoe UI", sans-serif; background: #0a1435; color: #fff; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; text-align: center; }
+  a { color: #f2b705; font-weight: 700; }
+</style>
+</head>
+<body>
+  <p>Redirection… / Redirecting… <a href="/fr/">IFP-ZTF</a></p>
+</body>
+</html>

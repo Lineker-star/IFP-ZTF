@@ -26,7 +26,7 @@ if ($name === '' || !$email || $position === '') {
     exit('Missing required fields');
 }
 
-$to = 'info@ifpztf-ndoumbi.org';
+$to = 'ifp-ztf@gmail.com';
 $subject = '[IFP-ZTF Job Application] ' . $position . ' — ' . $name;
 $body = "Name: $name\nEmail: $email\nPhone: $phone\nPosition: $position\n\nCover letter:\n$coverLetter\n";
 $headers = "From: no-reply@" . $_SERVER['HTTP_HOST'] . "\r\nReply-To: $email\r\n";

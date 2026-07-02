@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { Dictionary, Locale, localePath } from "@/lib/i18n";
@@ -12,7 +13,13 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
     <footer className="bg-navy-950 text-white/80">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-4 lg:px-8">
         <div>
-          <p className="text-sm font-bold uppercase tracking-wide text-gold-400">IFP-ZTF</p>
+          <Image
+            src="/images/logo.png"
+            alt="IFP-ZTF"
+            width={800}
+            height={566}
+            className="h-12 w-auto"
+          />
           <p className="mt-3 text-sm leading-relaxed text-white/70">{dict.meta.siteName}</p>
           <div className="mt-4 flex gap-3">
             <a
@@ -124,10 +131,20 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
       </div>
 
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-          <p>
-            © {year} IFP-ZTF — {dict.meta.siteName}. {dict.footer.rights}.
-          </p>
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+          <div className="flex items-center gap-3">
+            <Image
+              src="/images/Ministry.png"
+              alt={locale === "fr" ? "Armoiries du Cameroun — MINEFOP" : "Coat of arms of Cameroon — MINEFOP"}
+              width={200}
+              height={240}
+              className="h-9 w-auto shrink-0"
+            />
+            <p>
+              © {year} IFP-ZTF — {dict.meta.siteName}. {dict.footer.rights}.
+              <span className="block text-white/40">{siteConfig.regulatoryRef}</span>
+            </p>
+          </div>
           <div className="flex gap-4">
             <Link href={p("privacy-policy")} className="hover:text-gold-400">
               {dict.footer.privacy}

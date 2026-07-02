@@ -34,7 +34,7 @@ if ($fields['firstName'] === '' || $fields['lastName'] === '' || $fields['phone'
     exit('Missing required fields');
 }
 
-$to = 'info@ifpztf-ndoumbi.org';
+$to = 'ifp-ztf@gmail.com';
 $subject = '[IFP-ZTF Pre-Registration] ' . $fields['firstName'] . ' ' . $fields['lastName'];
 $body = "New pre-registration submitted:\n\n";
 foreach ($fields as $key => $value) {

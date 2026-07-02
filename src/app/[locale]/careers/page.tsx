@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary, isLocale, Locale } from "@/lib/i18n";
 import CareersForm from "@/components/pages/CareersForm";
+import AnimatedSection from "@/components/ui/AnimatedSection";
 
 export async function generateMetadata({
   params,
@@ -32,8 +33,10 @@ export default async function CareersPage({
       </section>
       <section className="px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl">
-          <p className="mb-8 text-center text-navy-900/70">{dict.careers.intro}</p>
-          <CareersForm locale={locale} dict={dict} />
+          <AnimatedSection>
+            <p className="mb-8 text-center text-navy-900/70">{dict.careers.intro}</p>
+            <CareersForm locale={locale} dict={dict} />
+          </AnimatedSection>
         </div>
       </section>
     </>

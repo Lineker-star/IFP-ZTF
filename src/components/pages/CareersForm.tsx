@@ -116,7 +116,7 @@ export default function CareersForm({ dict }: { locale: Locale; dict: Dictionary
       <button
         type="submit"
         disabled={status === "sending"}
-        className="mt-6 w-full rounded-full bg-navy-900 px-6 py-3 text-sm font-bold text-white transition hover:bg-navy-700 disabled:opacity-50 sm:w-auto"
+        className="btn-cta mt-6 w-full rounded-full bg-navy-900 px-6 py-3 text-sm font-bold text-white hover:bg-navy-700 disabled:opacity-50 disabled:hover:scale-100 sm:w-auto"
       >
         {status === "sending" ? dict.common.sending : dict.careers.submitApplication}
       </button>

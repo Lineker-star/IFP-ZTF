@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { MapPin } from "lucide-react";
 import { getDictionary, isLocale, Locale, interpolate } from "@/lib/i18n";
@@ -47,10 +48,48 @@ export default async function AboutPage({
         <div className="mx-auto max-w-3xl space-y-10">
           {sections.map((s, i) => (
             <AnimatedSection key={s.title} delay={i * 0.05}>
-              <h2 className="text-xl font-bold text-navy-900">{s.title}</h2>
-              <p className="mt-3 leading-relaxed text-navy-900/75">{s.body}</p>
+              {i === 1 ? (
+                <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+                  <Image
+                    src="/images/Ministry.png"
+                    alt={
+                      locale === "fr"
+                        ? "Armoiries de la République du Cameroun — MINEFOP"
+                        : "Coat of arms of the Republic of Cameroon — MINEFOP"
+                    }
+                    width={200}
+                    height={240}
+                    className="h-20 w-auto shrink-0"
+                  />
+                  <div>
+                    <h2 className="text-xl font-bold text-navy-900">{s.title}</h2>
+                    <p className="mt-3 leading-relaxed text-navy-900/75">{s.body}</p>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <h2 className="text-xl font-bold text-navy-900">{s.title}</h2>
+                  <p className="mt-3 leading-relaxed text-navy-900/75">{s.body}</p>
+                </>
+              )}
             </AnimatedSection>
           ))}
+
+          <AnimatedSection delay={0.15}>
+            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl shadow-md">
+              <Image
+                src="/images/image-12.jpg"
+                alt={
+                  locale === "fr"
+                    ? "Étudiants de l'IFP-ZTF lors d'une cérémonie officielle à Bertoua"
+                    : "IFP-ZTF students at an official ceremony in Bertoua"
+                }
+                fill
+                sizes="(min-width: 768px) 768px, 100vw"
+                className="object-cover"
+              />
+            </div>
+          </AnimatedSection>
         </div>
       </section>
 

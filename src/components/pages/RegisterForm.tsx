@@ -338,7 +338,7 @@ export default function RegisterForm({ locale, dict }: { locale: Locale; dict: D
               type="button"
               disabled={(step === 1 && !canGoStep2) || (step === 2 && !canGoStep3) || (step === 3 && !canGoStep4)}
               onClick={() => setStep((s) => Math.min(4, s + 1))}
-              className="rounded-full bg-navy-900 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-navy-700 disabled:cursor-not-allowed disabled:opacity-40"
+              className="btn-cta rounded-full bg-navy-900 px-6 py-2.5 text-sm font-bold text-white hover:bg-navy-700 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100"
             >
               {dict.common.next}
             </button>
@@ -346,7 +346,7 @@ export default function RegisterForm({ locale, dict }: { locale: Locale; dict: D
             <button
               type="submit"
               disabled={!consent || status === "sending"}
-              className="rounded-full bg-gold-500 px-6 py-2.5 text-sm font-bold text-navy-950 transition hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-40"
+              className="btn-cta rounded-full bg-gold-500 px-6 py-2.5 text-sm font-bold text-navy-950 hover:bg-gold-400 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100"
             >
               {status === "sending" ? dict.common.sending : dict.register.submitApplication}
             </button>

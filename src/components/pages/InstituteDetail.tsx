@@ -19,6 +19,7 @@ export default function InstituteDetail({
   const fields = Array.from(new Set(programs.map((prog) => prog.field[locale])));
   const copy = slug === "sustainable-development" ? dict.institutes.sd : dict.institutes.hs;
   const gradient = slug === "sustainable-development" ? ["#1d3690", "#050b1f"] : ["#f2b705", "#101d4d"];
+  const image = slug === "sustainable-development" ? "/images/image-03.jpg" : "/images/image-16.jpg";
 
   return (
     <>
@@ -27,7 +28,14 @@ export default function InstituteDetail({
         <h1 className="mx-auto mt-2 max-w-3xl text-3xl font-extrabold sm:text-4xl">{copy.title}</h1>
         <p className="mx-auto mt-3 max-w-2xl text-white/75">{copy.intro}</p>
         <div className="mt-8 flex justify-center">
-          <HexImage label={fields.join(" · ")} gradientFrom={gradient[0]} gradientTo={gradient[1]} />
+          <HexImage
+            label={fields.join(" · ")}
+            gradientFrom={gradient[0]}
+            gradientTo={gradient[1]}
+            imageSrc={image}
+            imageAlt={copy.title}
+            priority
+          />
         </div>
         <div className="mt-8 flex flex-wrap justify-center gap-6 text-sm">
           <div>
@@ -61,7 +69,7 @@ export default function InstituteDetail({
       <section className="bg-navy-950 px-4 py-14 text-center text-white sm:px-6 lg:px-8">
         <Link
           href={p("admission")}
-          className="inline-block rounded-full bg-gold-500 px-7 py-3 text-sm font-bold text-navy-950 hover:bg-gold-400"
+          className="btn-cta inline-block rounded-full bg-gold-500 px-7 py-3 text-sm font-bold text-navy-950 hover:bg-gold-400"
         >
           {dict.home.admissionBannerCta}
         </Link>

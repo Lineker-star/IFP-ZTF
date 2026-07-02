@@ -34,12 +34,14 @@ export default async function InstitutesPage({
       title: dict.institutes.sd.title,
       intro: dict.institutes.sd.intro,
       gradient: ["#1d3690", "#050b1f"],
+      image: "/images/image-03.jpg",
     },
     {
       slug: "human-sciences" as const,
       title: dict.institutes.hs.title,
       intro: dict.institutes.hs.intro,
       gradient: ["#f2b705", "#101d4d"],
+      image: "/images/image-16.jpg",
     },
   ];
 
@@ -63,6 +65,8 @@ export default async function InstitutesPage({
                       label={fields.join(" · ")}
                       gradientFrom={card.gradient[0]}
                       gradientTo={card.gradient[1]}
+                      imageSrc={card.image}
+                      imageAlt={card.title}
                     />
                   </div>
                   <p className="mt-6 text-center text-xs font-bold uppercase tracking-wide text-gold-500">
@@ -92,7 +96,7 @@ export default async function InstitutesPage({
 
                   <Link
                     href={p(`institutes/${card.slug}`)}
-                    className="mt-6 rounded-full bg-navy-900 px-5 py-3 text-center text-sm font-bold text-white hover:bg-navy-700"
+                    className="btn-cta mt-6 rounded-full bg-navy-900 px-5 py-3 text-center text-sm font-bold text-white hover:bg-navy-700"
                   >
                     {dict.institutes.viewPrograms}
                   </Link>

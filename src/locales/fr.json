@@ -3,7 +3,7 @@
     "siteName": "INSTITUTS DE FORMATION PROFESSIONNELLE ZACHARIAS TANEE FOMUM",
     "shortName": "IFP-ZTF",
     "defaultTitle": "IFP-ZTF — Instituts de Formation Professionnelle Zacharias Tanee Fomum",
-    "defaultDescription": "Instituts de formation professionnelle accrédités MINEFOP à Bertoua, Cameroun. Obtenez votre CQP/DQP, selon votre niveau d'éducation. Campus de Ndoumbi, Koumé et Birpondo."
+    "defaultDescription": "Instituts de formation professionnelle accrédités MINEFOP à Bertoua, Cameroun. Obtenez votre CQP/DQP, selon votre niveau d'éducation. Campus de Koumé-Bonis, Birpondo et CMCI."
   },
   "nav": {
     "home": "Accueil",
@@ -72,9 +72,9 @@
     "why5Title": "Cours en ligne disponibles",
     "why5Desc": "Poursuivez certaines formations à distance, où que vous soyez.",
     "why6Title": "Trois campus à Bertoua",
-    "why6Desc": "Ndoumbi, Koumé (en face de la Hope Clinic) et Birpondo.",
+    "why6Desc": "Koumé-Bonis, Birpondo et CMCI.",
     "galleryTeaserTitle": "La vie sur nos campus",
-    "galleryTeaserSubtitle": "Ateliers, laboratoires et salles de formation à Ndoumbi, Koumé et Birpondo.",
+    "galleryTeaserSubtitle": "Ateliers, laboratoires et salles de formation à Koumé-Bonis, Birpondo et CMCI.",
     "admissionBannerTitle": "Admissions ouvertes {year}",
     "admissionBannerDesc": "Les places sont limitées par spécialité. Déposez votre dossier dès aujourd'hui.",
     "admissionBannerCta": "Voir les conditions d'admission",
@@ -223,7 +223,7 @@
   },
   "gallery": {
     "title": "Galerie",
-    "subtitle": "Un aperçu de la vie sur nos campus de Ndoumbi, Koumé et Birpondo.",
+    "subtitle": "Un aperçu de la vie sur nos campus de Koumé-Bonis, Birpondo et CMCI.",
     "categoryAll": "Toutes les catégories",
     "categories": {
       "agronomy": "Agronomie",
@@ -243,7 +243,7 @@
   "careers": {
     "title": "Recrutement",
     "subtitle": "Rejoignez l'équipe pédagogique et administrative de l'IFP-ZTF.",
-    "intro": "Nous recrutons régulièrement des formateurs et du personnel administratif pour nos campus de Ndoumbi, Koumé et Birpondo. Postulez ci-dessous.",
+    "intro": "Nous recrutons régulièrement des formateurs et du personnel administratif pour nos campus de Koumé-Bonis, Birpondo et CMCI. Postulez ci-dessous.",
     "position": "Poste souhaité",
     "cvNote": "Merci de décrire votre parcours et vos motivations ; vous pourrez transmettre votre CV par e-mail après votre candidature en ligne.",
     "coverLetter": "Lettre de motivation / Présentation",

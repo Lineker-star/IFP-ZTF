@@ -3,7 +3,7 @@
     "siteName": "ZACHARIAS TANEE FOMUM INSTITUTES OF VOCATIONAL TRAINING",
     "shortName": "IFP-ZTF",
     "defaultTitle": "IFP-ZTF — Zacharias Tanee Fomum Institutes of Vocational Training",
-    "defaultDescription": "MINEFOP-accredited vocational training institutes in Bertoua, Cameroon. Obtain your CQP/DQP, regardless of your level of education. Campuses in Ndoumbi, Koumé and Birpondo."
+    "defaultDescription": "MINEFOP-accredited vocational training institutes in Bertoua, Cameroon. Obtain your CQP/DQP, regardless of your level of education. Campuses in Koumé-Bonis, Birpondo and CMCI."
   },
   "nav": {
     "home": "Home",
@@ -72,9 +72,9 @@
     "why5Title": "Online courses available",
     "why5Desc": "Continue select training programs remotely, wherever you are.",
     "why6Title": "Three campuses in Bertoua",
-    "why6Desc": "Ndoumbi, Koumé (opposite the Hope Clinic), and Birpondo.",
+    "why6Desc": "Koumé-Bonis, Birpondo, and CMCI.",
     "galleryTeaserTitle": "Life on our campuses",
-    "galleryTeaserSubtitle": "Workshops, labs and training rooms in Ndoumbi, Koumé and Birpondo.",
+    "galleryTeaserSubtitle": "Workshops, labs and training rooms in Koumé-Bonis, Birpondo and CMCI.",
     "admissionBannerTitle": "Admissions Open {year}",
     "admissionBannerDesc": "Spots are limited per specialty. Submit your application today.",
     "admissionBannerCta": "See admission requirements",
@@ -223,7 +223,7 @@
   },
   "gallery": {
     "title": "Gallery",
-    "subtitle": "A glimpse of life on our Ndoumbi, Koumé and Birpondo campuses.",
+    "subtitle": "A glimpse of life on our Koumé-Bonis, Birpondo and CMCI campuses.",
     "categoryAll": "All categories",
     "categories": {
       "agronomy": "Agronomy",
@@ -243,7 +243,7 @@
   "careers": {
     "title": "Careers",
     "subtitle": "Join the teaching and administrative team at IFP-ZTF.",
-    "intro": "We regularly recruit instructors and administrative staff for our Ndoumbi, Koumé and Birpondo campuses. Apply below.",
+    "intro": "We regularly recruit instructors and administrative staff for our Koumé-Bonis, Birpondo and CMCI campuses. Apply below.",
     "position": "Position sought",
     "cvNote": "Please describe your background and motivation; you can send your CV by email after applying online.",
     "coverLetter": "Cover letter / Introduction",

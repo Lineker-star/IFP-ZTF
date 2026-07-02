@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { Dictionary, Locale, localePath } from "@/lib/i18n";
@@ -46,17 +47,22 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+      className={`sticky top-0 z-50 w-full border-b transition-all duration-300 ${
         scrolled
-          ? "bg-navy-950/90 shadow-lg shadow-black/20 backdrop-blur-md"
-          : "bg-navy-950/40 backdrop-blur-sm"
+          ? "border-white/10 bg-navy-950/97 shadow-lg shadow-black/30 backdrop-blur-md"
+          : "border-white/5 bg-navy-950/90 backdrop-blur-md"
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <Link href={p("")} onClick={closeMenus} className="flex items-center gap-2 shrink-0">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-gold-400 text-sm font-bold text-gold-400">
-            ZTF
-          </span>
+          <Image
+            src="/images/logo.png"
+            alt="IFP-ZTF"
+            width={800}
+            height={566}
+            className="h-10 w-auto"
+            priority
+          />
           <span className="hidden text-sm font-bold leading-tight text-white sm:block">
             IFP-ZTF
             <span className="block text-[11px] font-normal text-white/60">
@@ -65,12 +71,12 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-1 xl:flex" aria-label="Main navigation">
           {navLinks.slice(0, 2).map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="rounded-md px-3 py-2 text-sm font-medium text-white/90 transition hover:bg-white/10 hover:text-gold-400"
+              className="rounded-md px-2.5 py-2 text-sm font-medium text-white/90 transition hover:bg-white/10 hover:text-gold-400"
             >
               {link.label}
             </Link>
@@ -83,7 +89,7 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
           >
             <button
               type="button"
-              className="flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-white/90 transition hover:bg-white/10 hover:text-gold-400"
+              className="flex items-center gap-1 rounded-md px-2.5 py-2 text-sm font-medium text-white/90 transition hover:bg-white/10 hover:text-gold-400"
               aria-expanded={instituteOpen}
               aria-haspopup="true"
               onClick={() => setInstituteOpen((v) => !v)}
@@ -122,7 +128,7 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
             <Link
               key={link.href}
               href={link.href}
-              className="rounded-md px-3 py-2 text-sm font-medium text-white/90 transition hover:bg-white/10 hover:text-gold-400"
+              className="rounded-md px-2.5 py-2 text-sm font-medium text-white/90 transition hover:bg-white/10 hover:text-gold-400"
             >
               {link.label}
             </Link>
@@ -133,13 +139,13 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
           <LanguageSwitcher locale={locale} />
           <Link
             href={p("register")}
-            className="hidden rounded-full bg-gold-500 px-4 py-2 text-sm font-bold text-navy-950 shadow-md transition hover:bg-gold-400 sm:block"
+            className="btn-cta hidden rounded-full bg-gold-500 px-4 py-2 text-sm font-bold text-navy-950 shadow-md hover:bg-gold-400 sm:block"
           >
             {dict.nav.registerCta}
           </Link>
           <button
             type="button"
-            className="rounded-md p-2 text-white lg:hidden"
+            className="rounded-md p-2 text-white xl:hidden"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? dict.nav.closeMenu : dict.nav.openMenu}
             aria-expanded={mobileOpen}
@@ -151,7 +157,7 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Diction
 
       {mobileOpen && (
         <nav
-          className="border-t border-white/10 bg-navy-950 px-4 pb-6 pt-2 lg:hidden"
+          className="border-t border-white/10 bg-navy-950 px-4 pb-6 pt-2 xl:hidden"
           aria-label="Mobile navigation"
         >
           {navLinks.map((link) => (

@@ -20,12 +20,12 @@ export const blogPosts: BlogPost[] = [
     excerptEn:
       "IFP-ZTF is now accepting applications for 70+ specialties across IFPDD-ZTF and IFPSH-ZTF.",
     bodyFr: [
-      "Les Instituts de Formation Professionnelle Zacharias Tanee Fomum (IFP-ZTF) annoncent l'ouverture des admissions pour l'année académique 2025–2026 sur ses trois campus de Bertoua : Ndoumbi, Koumé et Birpondo.",
+      "Les Instituts de Formation Professionnelle Zacharias Tanee Fomum (IFP-ZTF) annoncent l'ouverture des admissions pour l'année académique 2025–2026 sur ses trois campus de Bertoua : Koumé-Bonis, Birpondo et CMCI.",
       "Quel que soit votre niveau d'éducation, une spécialité vous est accessible parmi plus de 70 filières réparties entre l'Institut de Formation Professionnelle pour le Développement Durable (IFPDD-ZTF) et l'Institut de Formation Professionnelle en Sciences Humaines (IFPSH-ZTF).",
       "La pré-inscription est fixée à 35 000 FCFA et couvre la visite médicale, la carte d'étudiant, le code de conduite et le T-shirt de l'école. Consultez la page Admission & Frais pour la liste complète des pièces à fournir.",
     ],
     bodyEn: [
-      "The Zacharias Tanee Fomum Institutes of Vocational Training (IFP-ZTF) announce that admissions are now open for the 2025–2026 academic year across its three campuses in Bertoua: Ndoumbi, Koumé and Birpondo.",
+      "The Zacharias Tanee Fomum Institutes of Vocational Training (IFP-ZTF) announce that admissions are now open for the 2025–2026 academic year across its three campuses in Bertoua: Koumé-Bonis, Birpondo and CMCI.",
       "Regardless of your level of education, a specialty is accessible to you among 70+ programs split between the Institute of Vocational Training for Sustainable Development (IFPDD-ZTF) and the Institute of Vocational Training for Human Sciences (IFPSH-ZTF).",
       "Pre-registration is set at 35,000 FCFA and covers the medical check-up, student card, code of conduct and school T-shirt. See the Admission & Fees page for the full list of required documents.",
     ],

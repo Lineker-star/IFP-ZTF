@@ -1,10 +1,23 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import { Search } from "lucide-react";
 import { Dictionary, Locale, interpolate } from "@/lib/i18n";
 import { programs, institutes, InstituteSlug } from "@/data/programs";
 import ProgramCard from "@/components/ui/ProgramCard";
+
+// Keyed on the English field label (stable across locales) since program
+// field names differ by language but the underlying field set doesn't.
+const FIELD_IMAGES: Record<string, string> = {
+  Agronomy: "/images/image-02.jpg",
+  "Applied Technology": "/images/image-08.jpg",
+  Communication: "/images/image-05.jpg",
+  Paramedical: "/images/image-16.jpg",
+  "Human Sciences": "/images/image-15.jpg",
+  "Applied Economic Sciences": "/images/image-19.jpg",
+  "Law & Political Sciences": "/images/image-21.jpg",
+};
 
 const FEE_BANDS = [
   { id: "any", max: Infinity, min: 0 },
@@ -33,6 +46,15 @@ export default function ProgramsCatalog({ locale, dict }: { locale: Locale; dict
     () => Array.from(new Set(programs.map((prog) => prog.field[locale]))),
     [locale]
   );
+  const fieldSpotlights = useMemo(() => {
+    const seen = new Map<string, { label: string; en: string }>();
+    for (const prog of programs) {
+      if (!seen.has(prog.field.en)) {
+        seen.set(prog.field.en, { label: prog.field[locale], en: prog.field.en });
+      }
+    }
+    return Array.from(seen.values());
+  }, [locale]);
   const requirements = useMemo(
     () => Array.from(new Set(programs.map((prog) => prog.minRequirement[locale]))),
     [locale]
@@ -61,10 +83,38 @@ export default function ProgramsCatalog({ locale, dict }: { locale: Locale; dict
   };
 
   const selectClass =
-    "rounded-lg border border-navy-900/15 bg-white px-3 py-2 text-sm text-navy-900 focus:border-gold-500 focus:outline-none focus:ring-1 focus:ring-gold-500";
+    "w-full min-w-0 rounded-lg border border-navy-900/15 bg-white px-3 py-2 text-sm text-navy-900 focus:border-gold-500 focus:outline-none focus:ring-1 focus:ring-gold-500";
 
   return (
     <div>
+      <div className="mb-8 flex gap-4 overflow-x-auto pb-2">
+        {fieldSpotlights.map((f) => {
+          const active = field === f.label;
+          return (
+            <button
+              key={f.en}
+              type="button"
+              onClick={() => setField(active ? "all" : f.label)}
+              className={`group relative h-24 w-40 shrink-0 overflow-hidden rounded-xl text-left shadow-sm transition ${
+                active ? "ring-2 ring-gold-500" : "ring-1 ring-navy-900/10 hover:ring-gold-400"
+              }`}
+            >
+              <Image
+                src={FIELD_IMAGES[f.en] ?? "/images/image-09.jpg"}
+                alt={f.label}
+                fill
+                sizes="160px"
+                className="object-cover transition group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/10 to-transparent" />
+              <span className="absolute bottom-2 left-2 right-2 text-xs font-bold leading-tight text-white">
+                {f.label}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
       <div className="rounded-2xl border border-navy-900/10 bg-white p-5 shadow-sm">
         <div className="relative">
           <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-navy-900/40" size={18} />

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   Award,
@@ -37,10 +38,23 @@ export default async function HomePage({
   return (
     <>
       {/* HERO */}
-      <section className="bg-hero-gradient relative overflow-hidden px-4 py-24 text-white sm:px-6 sm:py-32 lg:px-8">
-        <div className="mx-auto max-w-4xl text-center">
+      <section className="bg-navy-950 relative overflow-hidden px-4 py-24 text-white sm:px-6 sm:py-32 lg:px-8">
+        <Image
+          src="/images/image-20.jpg"
+          alt={
+            locale === "fr"
+              ? "Cérémonie de remise des diplômes IU-ZTF à Bertoua"
+              : "IU-ZTF graduation ceremony in Bertoua"
+          }
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover opacity-85"
+        />
+        <div className="bg-hero-image-overlay absolute inset-0" />
+        <div className="relative z-10 mx-auto max-w-4xl text-center">
           <AnimatedSection>
-            <p className="mb-4 inline-block rounded-full border border-gold-400/40 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-gold-300">
+            <p className="glass-card mb-4 inline-block rounded-full border-gold-400/40 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-gold-300">
               {interpolate(dict.home.admissionBannerTitle, { year: siteConfig.admissionYear })}
             </p>
             <h1 className="text-3xl font-extrabold leading-tight sm:text-5xl">
@@ -55,13 +69,13 @@ export default async function HomePage({
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               <Link
                 href={p("register")}
-                className="rounded-full bg-gold-500 px-7 py-3 text-sm font-bold text-navy-950 shadow-lg transition hover:bg-gold-400"
+                className="btn-cta rounded-full bg-gold-500 px-7 py-3 text-sm font-bold text-navy-950 shadow-lg hover:bg-gold-400"
               >
                 {dict.home.heroCtaPrimary}
               </Link>
               <Link
                 href={p("programs")}
-                className="rounded-full border border-white/30 px-7 py-3 text-sm font-bold text-white transition hover:border-gold-400 hover:text-gold-400"
+                className="btn-cta rounded-full border border-white/30 px-7 py-3 text-sm font-bold text-white hover:border-gold-400 hover:text-gold-400"
               >
                 {dict.home.heroCtaSecondary}
               </Link>
@@ -102,7 +116,17 @@ export default async function HomePage({
                 href={p("institutes/sustainable-development")}
                 className="group flex h-full flex-col items-center rounded-2xl border border-navy-900/10 bg-white p-8 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
               >
-                <HexImage label="Agronomie · Tech · Communication" gradientFrom="#1d3690" gradientTo="#050b1f" />
+                <HexImage
+                  label="Agronomie · Tech · Communication"
+                  gradientFrom="#1d3690"
+                  gradientTo="#050b1f"
+                  imageSrc="/images/image-03.jpg"
+                  imageAlt={
+                    locale === "fr"
+                      ? "Énergies renouvelables — développement durable"
+                      : "Renewable energy — sustainable development"
+                  }
+                />
                 <p className="mt-6 text-xs font-bold uppercase tracking-wide text-gold-500">
                   IFPDD-ZTF
                 </p>
@@ -121,7 +145,17 @@ export default async function HomePage({
                 href={p("institutes/human-sciences")}
                 className="group flex h-full flex-col items-center rounded-2xl border border-navy-900/10 bg-white p-8 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
               >
-                <HexImage label="Para-médical · Sc. Humaines · Économie" gradientFrom="#f2b705" gradientTo="#101d4d" />
+                <HexImage
+                  label="Para-médical · Sc. Humaines · Économie"
+                  gradientFrom="#f2b705"
+                  gradientTo="#101d4d"
+                  imageSrc="/images/image-16.jpg"
+                  imageAlt={
+                    locale === "fr"
+                      ? "Équipe paramédicale en discussion"
+                      : "Paramedical team in discussion"
+                  }
+                />
                 <p className="mt-6 text-xs font-bold uppercase tracking-wide text-gold-500">
                   IFPSH-ZTF
                 </p>
@@ -148,8 +182,8 @@ export default async function HomePage({
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {whyItems.map((item, i) => (
-              <AnimatedSection key={item.title} delay={i * 0.05}>
-                <div className="h-full rounded-xl border border-white/10 bg-white/5 p-6">
+              <AnimatedSection key={item.title} delay={i * 0.05} className="min-w-0">
+                <div className="glass-card h-full min-w-0 rounded-xl p-6 transition hover:-translate-y-1 hover:border-gold-400/30">
                   <item.icon className="text-gold-400" size={28} />
                   <h3 className="mt-4 font-bold">{item.title}</h3>
                   <p className="mt-2 text-sm text-white/70">{item.desc}</p>
@@ -171,13 +205,13 @@ export default async function HomePage({
               {dict.home.galleryTeaserSubtitle}
             </p>
             <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {["#1d3690", "#f2b705", "#101d4d", "#f5c633"].map((color, i) => (
-                <div
-                  key={i}
-                  className="aspect-square rounded-xl"
-                  style={{ background: `linear-gradient(135deg, ${color}, #050b1f)` }}
-                />
-              ))}
+              {["/images/image-09.jpg", "/images/image-11.jpg", "/images/image-18.jpg", "/images/image-15.jpg"].map(
+                (src) => (
+                  <div key={src} className="relative aspect-square overflow-hidden rounded-xl">
+                    <Image src={src} alt="" fill sizes="(min-width: 640px) 25vw, 50vw" className="object-cover" />
+                  </div>
+                )
+              )}
             </div>
             <Link
               href={p("gallery")}
@@ -200,7 +234,7 @@ export default async function HomePage({
           </div>
           <Link
             href={p("admission")}
-            className="shrink-0 rounded-full bg-navy-950 px-6 py-3 text-sm font-bold text-white hover:bg-navy-800"
+            className="btn-cta shrink-0 rounded-full bg-navy-950 px-6 py-3 text-sm font-bold text-white hover:bg-navy-800"
           >
             {dict.home.admissionBannerCta}
           </Link>
@@ -217,7 +251,7 @@ export default async function HomePage({
             <p className="mt-3 text-navy-900/70">{dict.home.contactTeaserDesc}</p>
             <Link
               href={p("contact")}
-              className="mt-6 inline-block rounded-full bg-navy-900 px-6 py-3 text-sm font-bold text-white hover:bg-navy-700"
+              className="btn-cta mt-6 inline-block rounded-full bg-navy-900 px-6 py-3 text-sm font-bold text-white hover:bg-navy-700"
             >
               {dict.nav.contact}
             </Link>

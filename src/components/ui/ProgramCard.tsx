@@ -36,7 +36,7 @@ export default function ProgramCard({
       </dl>
       <Link
         href={`${localePath(locale, "register")}?program=${program.id}`}
-        className="mt-4 inline-flex items-center justify-center gap-1.5 rounded-full bg-navy-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-navy-700"
+        className="btn-cta mt-4 inline-flex items-center justify-center gap-1.5 rounded-full bg-navy-900 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-700"
       >
         {dict.common.preRegister}
         <ArrowRight size={14} />

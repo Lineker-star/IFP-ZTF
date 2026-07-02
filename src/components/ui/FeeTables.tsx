@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { ArrowUpDown } from "lucide-react";
 import { Program } from "@/data/programs";
 import { Dictionary, Locale, formatFeeRange } from "@/lib/i18n";
+import AnimatedSection from "@/components/ui/AnimatedSection";
 
 type SortKey = "name" | "fee";
 
@@ -42,7 +43,7 @@ function FieldTable({
   };
 
   return (
-    <div className="mb-10">
+    <AnimatedSection className="mb-10">
       <h3 className="mb-3 text-lg font-bold text-navy-900">{field}</h3>
 
       {/* Table for sm+ screens */}
@@ -103,7 +104,7 @@ function FieldTable({
           </div>
         ))}
       </div>
-    </div>
+    </AnimatedSection>
   );
 }
 

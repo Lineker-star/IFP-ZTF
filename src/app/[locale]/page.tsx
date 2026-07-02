@@ -8,12 +8,13 @@ import {
   Plane,
   ShieldCheck,
 } from "lucide-react";
-import { getDictionary, isLocale, Locale, localePath, interpolate } from "@/lib/i18n";
+import { getDictionary, isLocale, Locale, localePath } from "@/lib/i18n";
 import { notFound } from "next/navigation";
 import { siteConfig } from "@/data/site-config";
 import AnimatedSection from "@/components/ui/AnimatedSection";
 import StatCounter from "@/components/ui/StatCounter";
 import HexImage from "@/components/ui/HexImage";
+import AdmissionsBadge from "@/components/ui/AdmissionsBadge";
 
 export default async function HomePage({
   params,
@@ -49,13 +50,13 @@ export default async function HomePage({
           fill
           priority
           sizes="100vw"
-          className="object-cover opacity-85"
+          className="object-cover opacity-80"
         />
         <div className="bg-hero-image-overlay absolute inset-0" />
         <div className="relative z-10 mx-auto max-w-4xl text-center">
           <AnimatedSection>
             <p className="glass-card mb-4 inline-block rounded-full border-gold-400/40 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-gold-300">
-              {interpolate(dict.home.admissionBannerTitle, { year: siteConfig.admissionYear })}
+              <AdmissionsBadge dict={dict} />
             </p>
             <h1 className="text-3xl font-extrabold leading-tight sm:text-5xl">
               {dict.meta.siteName}
@@ -228,7 +229,7 @@ export default async function HomePage({
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 text-center sm:flex-row sm:text-left">
           <div>
             <h2 className="text-xl font-extrabold text-navy-950 sm:text-2xl">
-              {interpolate(dict.home.admissionBannerTitle, { year: siteConfig.admissionYear })}
+              <AdmissionsBadge dict={dict} />
             </h2>
             <p className="mt-1 text-navy-950/80">{dict.home.admissionBannerDesc}</p>
           </div>

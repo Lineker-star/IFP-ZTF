@@ -40,12 +40,16 @@ body {
   background: radial-gradient(120% 120% at 20% 0%, #16296b 0%, #0a1435 55%, #050b1f 100%);
 }
 
-/* Scrim placed over the homepage hero photo. Alpha stops are deliberately
-   high (0.80-0.95) so white hero text stays comfortably above WCAG AA
-   (4.5:1) contrast even against the brightest pixels in the source photo —
-   verified by hand: navy-950 (rgb 5,11,31) blended at these ratios against
-   a worst-case white pixel still yields an effective luminance low enough
-   for >10:1 contrast against white text. */
+/* Scrim placed over the homepage hero photo (photo itself sits at 80%
+   opacity over a navy-950 base — see the Image className in page.tsx).
+   Alpha stops are deliberately high (0.82-0.95) so white hero text stays
+   comfortably above WCAG AA (4.5:1) even at the weakest point (top-left,
+   0.82 alpha) against a worst-case white photo pixel. Full two-layer
+   composite worked by hand: white photo pixel -> 80% image / 20% navy-950
+   base -> rgb(205,206,210); that blended with the 0.82-alpha overlay
+   stop (rgb 22,41,107) -> rgb(55,71,126) -> ~8.9:1 contrast against
+   white text. Re-verify this comment if the image opacity or overlay
+   alphas change. */
 .bg-hero-image-overlay {
   background: radial-gradient(
     120% 120% at 20% 0%,

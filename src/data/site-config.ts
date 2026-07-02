@@ -3,6 +3,8 @@
 
 export const siteConfig = {
   domain: "www.ifp-ztf.site",
+  // Static-export fallback shown until AdmissionsBadge (src/components/ui/AdmissionsBadge.tsx)
+  // computes the live academic year client-side. Not the source of truth — see that file.
   admissionYear: "2025–2026",
   regulatoryRef: "000228/MINEFOP/SG/DFOP/SDGSF/CSACD/CBAC",
   preRegistrationFeeFcfa: 35000,
